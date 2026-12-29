@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hazel, healthcare virtual assistant: scheduling, inbox support, data entry and documents.">
+  <title>Hazel, Healthcare Virtual Assistant</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="bar">
+      <div class="logo">Hazel<span>.</span></div>
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" aria-label="Main">
+        <a href="#about">About Me</a>
+        <a href="#services">Services</a>
+        <a href="#samples">Work samples</a>
+        <a href="#slumbook">Slum book</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="dark">
+      <div class="wrap hero">
+        <div class="intro">
+          <p class="gold"><strong>Healthcare Virtual Assistant</strong></p>
+          <h1>Don’t take my word for it. <span class="gold">Play my first day.</span></h1>
+          <p>I’m Hazel Mae Gabin, a psychology graduate with general administrative internship experience. You make the calls, then see what I would do.</p>
+          <a href="#about">Skip the story ↓</a>
+        </div>
+
+        <section class="game" aria-label="Story game: my first day">
+          <div class="hud">
+            <span id="chapter">New game</span>
+            <span>Waiting messages: <span id="waiting">0</span></span>
+            <span class="gold">Matched calls: <span id="score">0</span> / 3</span>
+          </div>
+          <div class="stage">
+            <svg viewBox="0 0 1000 440" width="100%" role="img" aria-label="Illustration of a clinic front desk with an assistant, a phone and a computer">
+<rect width="1000" height="440" id="g-wall" fill="#E4F1ED"/>
+<clipPath id="pane"><rect x="60" y="50" width="200" height="160" rx="12"/></clipPath><g clip-path="url(#pane)"><rect id="g-sky" class="sky" fill="#BFE3F2" x="60" y="50" width="200" height="160"/><g class="sun" id="g-sun" fill="#F2B84B"><path id="g-rays" stroke="#F2B84B" opacity="1" d="M110 62v-12M110 118v12M82 90h-12M138 90h12M90 70l-9-9M130 110l9 9M130 70l9-9M90 110l-9 9" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="110" cy="90" r="22"/></g><path d="M60 210v-26q50-22 100-6t100-4v36z" fill="#5E9C7E"/></g><path d="M160 50V210M60 130H260" stroke="#FFFFFF" stroke-width="8"/>
+<rect x="440" y="36" width="120" height="56" rx="10" fill="#0F2E2B"/>
+<rect x="790" y="60" width="130" height="130" rx="12" fill="#FFFFFF"/><path d="M840 90h30v20h20v30h-20v20h-30v-20h-20v-30h20z" fill="#0E6B62"/>
+<g class="assistant"><path d="M400 370c0-90 40-125 100-125s100 35 100 125z" fill="#0E6B62"/><circle cx="500" cy="185" r="62" fill="#3B2A22"/><circle cx="500" cy="198" r="50" fill="#E8B996"/><path d="M450 188c10-45 80-55 100 0-35-5-70-12-100 0z" fill="#3B2A22"/><circle cx="482" cy="200" r="5" fill="#0F2E2B"/><circle cx="518" cy="200" r="5" fill="#0F2E2B"/><path id="g-mouth" d="M486 222h28" stroke="#0F2E2B" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M446 196a54 54 0 0 1 108 0" stroke="#F2B84B" stroke-width="8" fill="none"/><rect x="438" y="188" width="16" height="32" rx="8" fill="#F2B84B"/></g>
+<rect x="0" y="330" width="1000" height="110" fill="#B9825A"/><rect x="0" y="330" width="1000" height="16" fill="#D7A578"/>
+<rect x="170" y="215" width="170" height="110" rx="10" fill="#0F2E2B"/><rect x="182" y="227" width="146" height="86" rx="4" fill="#DCEFE9"/><path d="M196 246h110M196 268h90M196 290h100" stroke="#0E6B62" stroke-width="8"/><rect x="240" y="325" width="30" height="12" fill="#0F2E2B"/>
+<g id="g-phone"><rect x="690" y="296" width="100" height="40" rx="10" fill="#0F2E2B"/><path d="M695 292q45-34 90 0" stroke="#0F2E2B" stroke-width="16" fill="none" stroke-linecap="round"/></g>
+<path id="g-ring" opacity="0" d="M806 270q18 18 8 44M828 256q30 30 14 72M674 270q-18 18-8 44" stroke="#C2410C" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g id="g-alert" opacity="0"><circle cx="940" cy="270" r="30" fill="#D92D20"/><path d="M940 255v18M940 284v2" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/></g>
+</svg>
+            <div class="clock" id="clock">7:59AM</div>
+            <div class="bubble" id="bubble" hidden></div>
+          </div>
+          <div class="dialogue">
+            <div aria-live="polite">
+              <h2 id="title" tabindex="-1">Day 1 at 123 Psychiatry Clinic</h2>
+              <p id="story">A fictional clinic, a brand-new assistant and one very busy Monday. You decide what happens next.</p>
+              <div class="choices" id="choices"></div>
+              <p class="answer" id="answer" hidden></p>
+            </div>
+            <button type="button" class="button button-teal" id="next">▶ Start game</button>
+            <noscript><p>The game needs JavaScript. The rest of the page works without it.</p></noscript>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section id="about" class="white">
+      <div class="wrap about">
+        <div>
+          <h2>About Me</h2>
+          <p><strong>People-aware, detail-minded.</strong></p>
+          <!-- Add your resume: upload resume.pdf, then change href="#about" to href="resume.pdf" -->
+          <a class="button button-outline" href="#about">View my resume [ADD LINK]</a>
+        </div>
+        <div>
+          <p>My psychology degree trained me to listen carefully and communicate with sensitivity, which matters when the message is about someone’s health.</p>
+          <p>My 240-hour general administrative internship at a local social welfare office gave me hands-on office experience: [ADD 2–3 TASKS YOU ACTUALLY DID].</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2>What working with me looks like</h2>
+      <div class="grid promises">
+        <div><h3>I ask before I assume</h3><p>If something is unclear, I check with you instead of guessing.</p></div>
+        <div><h3>I know my limits</h3><p>Medical questions go to your clinical staff. I never give medical advice.</p></div>
+        <div><h3>You stay informed</h3><p>A short end-of-day note shows what is done and what is waiting.</p></div>
+      </div>
+    </section>
+
+    <section id="services" class="wrap">
+      <h2>How I can help</h2>
+      <div class="grid">
+        <div class="card"><h3>Scheduling</h3><p>Booking, rescheduling and reminders.</p></div>
+        <div class="card"><h3>Inbox support</h3><p>Sorting messages, drafting replies and passing on urgent ones.</p></div>
+        <div class="card"><h3>Data entry</h3><p>Accurate, consistent records and trackers.</p></div>
+        <div class="card"><h3>Documents</h3><p>Forms, templates and organized files.</p></div>
+      </div>
+    </section>
+
+    <section id="samples" class="dark"> 
+      <div class="wrap">
+        <h2>Work samples</h2>
+        <p>Practice projects using fictional patients and a fictional clinic.</p> <!-- Replace with a storyline and improve later -->
+        <div class="grid">
+        <article class="sample"> <!-- Add an img that has swipable preview with the href of my scrnshots and add a link to actual site as well -->
+          <div class="art art-calendar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <h3>Weekly appointment calendar</h3>
+          <p>A color-coded week with reschedules handled.</p>
+          <button type="button" class="button button-gold" data-view="1" aria-controls="sample-1">Quick view<span class="sr"> of weekly appointment calendar</span></button>
+        </article>
+        <article class="sample">
+          <div class="art art-email" aria-hidden="true"><i class="dark-bar"></i><i></i><i></i><i></i><i class="teal-bar"></i></div>
+          <h3>Sample scripts</h3>
+          <p>Confirmation, reminder and follow-up messages or calls.</p>
+          <button type="button" class="button button-gold" data-view="2" aria-controls="sample-2">Quick view<span class="sr"> sample scripts </span></button>
+        </article>
+        <article class="sample">
+          <div class="art art-tracker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <h3>Intake tracker</h3>
+          <p>Which forms are still missing.</p>
+          <button type="button" class="button button-gold" data-view="3" aria-controls="sample-3">Quick view<span class="sr"> of intake tracker</span></button>
+        </article>
+        </div>
+        <div class="preview" id="sample-1"> <!-- Remove these later -->
+          <h3>Weekly appointment calendar</h3>
+          <table>
+          <caption class="sr">Appointments</caption>
+          <thead><tr><th scope="col">Time</th><th scope="col">Patient</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><td>Mon 9:00</td><td>Patient A</td><td>Confirmed</td></tr>
+            <tr><td>Tue 1:00</td><td>Patient B</td><td>Moved to Thu 2:00</td></tr>
+            <tr><td>Wed 10:30</td><td>Patient C</td><td>Confirmed</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="preview" id="sample-2">
+          <h3>Patient email template: reminder</h3>
+          <p><strong>Subject: Your appointment on [DATE]</strong></p>
+          <p>Hi [NAME],</p>
+          <p>This is a reminder of your visit on [DATE] at [TIME]. Please reply to confirm, or let us know if you need another time.</p>
+          <p>Thank you,<br>[CLINIC NAME]</p>
+        </div>
+        <div class="preview" id="sample-3">
+          <h3>Intake tracker</h3>
+          <table>
+          <caption class="sr">Intake forms</caption>
+          <thead><tr><th scope="col">Patient</th><th scope="col">Form</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><td>Patient A</td><td>Intake form</td><td>Received</td></tr>
+            <tr><td>Patient B</td><td>Consent form</td><td>Missing</td></tr>
+            <tr><td>Patient C</td><td>Insurance form</td><td>Missing</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap"> 
+      <h2>Tools I use</h2>
+      <ul class="tags"> <!-- Add lists of logos of the tools I use.-->
+        <li>[TOOL 1]</li>
+        <li>[TOOL 2]</li>
+        <li>[TOOL 3]</li>
+        <li>[TOOL 4]</li>
+      </ul>
+    </section>
+
+    <section id="slumbook" class="wrap"> <!-- customize slumbook and remove at work part -->
+      <h2>My slum book</h2>
+      <p>The fun page. Get to know the person behind the inbox.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>All about me</h3>
+          <dl>
+            <dt>Call me</dt><dd>[YOUR ANSWER]</dd>
+            <dt>My motto</dt><dd>[YOUR ANSWER]</dd>
+            <dt>Coffee or tea?</dt><dd>[YOUR ANSWER]</dd>
+          </dl>
+        </div>
+        <div class="card">
+          <h3>At work</h3>
+          <dl>
+            <dt>I’m happiest when</dt><dd>[YOUR ANSWER]</dd>
+            <dt>When things get busy, I</dt><dd>[YOUR ANSWER]</dd>
+            <dt>One thing I’m learning</dt><dd>[YOUR ANSWER]</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <h2>Need an extra pair of hands?</h2>
+        <p>Tell me what is piling up and we can talk about where I can help.</p>
+        <!-- Add your email: <a class="button button-teal" href="mailto:you@example.com">you@example.com</a> -->
+        <p><strong>[YOUR EMAIL]</strong></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

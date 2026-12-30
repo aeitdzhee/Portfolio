@@ -1,4 +1,4 @@
-/* 1. Colors: change them here and the whole site follows */ /* add hover features and animate when hovered */
+/* 1. Colors: change them here and the whole site follows */
 :root {
   --ink: #0f2e2b;
   --ink-soft: #3f5956;
@@ -86,22 +86,13 @@ ul { list-style: none; }
 .sample { background: var(--teal-deep); border-radius: 1rem; padding: 1rem; display: flex; flex-direction: column; }
 .sample p { color: var(--mint-pale); }
 .sample .button { margin-top: auto; }
-.art { height: 9rem; margin-bottom: .75rem; padding: 1rem; background: var(--white); border-radius: .6rem; display: grid; gap: .5rem; align-content: center; }
-.art i { display: block; height: .6rem; border-radius: .25rem; background: #c9dbd6; }
-.art .dark-bar { background: var(--ink); width: 60%; }
-.art .teal-bar { background: var(--teal); width: 35%; height: 1.3rem; }
-.art-calendar { grid-template-columns: repeat(5, 1fr); }
-.art-calendar i { height: 1.9rem; }
-.art-calendar i:nth-child(odd) { background: var(--teal); }
-.art-calendar i:nth-child(3n) { background: var(--gold); }
-.art-tracker { grid-template-columns: 2fr 1.3fr 1fr; }
-.art-tracker i { height: 1rem; }
-.art-tracker i:nth-child(3n) { background: var(--teal); }
-.art-tracker i:nth-child(6n) { background: var(--gold); }
-.preview { margin-top: 1.25rem; background: var(--white); color: var(--ink); border-radius: 1rem; padding: 1.5rem; }
-.preview h3 { font-size: 1.1rem; }
-table { width: 100%; border-collapse: collapse; text-align: left; font-size: .9rem; }
-th, td { padding: .6rem .5rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; aspect-ratio: 4 / 3; border-radius: .6rem; background: var(--white); }
+.slides::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; min-width: 0; height: 100%; display: grid; place-items: center; scroll-snap-align: start; color: var(--ink); text-align: center; font-weight: 600; }
+.slide img { width: 100%; height: 100%; object-fit: contain; }
+.slide:nth-child(even) { background: var(--mint); }
+.arrows { display: flex; justify-content: space-between; align-items: center; margin: .5rem 0 .75rem; }
+.arrows button { width: 2.75rem; height: 2.75rem; border: 1px solid var(--mint-pale); border-radius: 50%; background: none; color: var(--white); font-size: 1.5rem; cursor: pointer; }
 .tags { display: flex; flex-wrap: wrap; gap: .75rem; }
 .tags li { background: var(--mint); border-radius: 99px; padding: .6rem 1.25rem; }
 dt { font-size: .875rem; font-weight: 600; color: var(--teal); padding-top: .75rem; }
@@ -110,7 +101,7 @@ dd { border-bottom: 1px solid var(--line); padding-bottom: .75rem; }
 
 /* 8. Animations (only for people who have not turned motion off) */
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
+  html, .slides { scroll-behavior: smooth; }
   .assistant { animation: bob 3s ease-in-out infinite; }
   .ringing { animation: ring .5s linear infinite; transform-origin: 740px 320px; }
   .sun, .sun *, .sky { transition: transform 1.2s, fill 1.2s, stroke 1.2s, opacity 1.2s; }
@@ -131,3 +122,16 @@ dd { border-bottom: 1px solid var(--line); padding-bottom: .75rem; }
 
 /* Text only for screen readers */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 10. Hero gradient and box hover effects */
+.hero-bg { background: linear-gradient(135deg, #0F2E2B 0%, #14544C 55%, #1B3A5C 100%); }
+.card, .tags li { transition: background-color .25s; }
+.sample { transition: background-color .25s; }
+.promises > div { padding: 1rem; border-radius: 0 0 1rem 1rem; transition: background-color .25s; }
+.card:hover, .promises > div:hover { background: var(--mint); }
+.sample:hover, .sample:focus-within { background: #23605a; }
+.tags li:hover, .choices .button:hover { background: var(--gold); }
+@media (prefers-reduced-motion: no-preference) {
+  .card, .sample, .tags li, .promises > div, .choices .button { transition: transform .25s, box-shadow .25s, background-color .25s; }
+  .card:hover, .sample:hover, .promises > div:hover, .tags li:hover, .choices .button:hover { transform: translateY(-6px); box-shadow: 0 12px 24px rgb(0 0 0 / .18); }
+}

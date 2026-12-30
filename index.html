@@ -28,12 +28,12 @@
   </header>
 
   <main id="main">
-    <div class="dark">
+    <div class="dark hero-bg">
       <div class="wrap hero">
         <div class="intro">
           <p class="gold"><strong>Healthcare Virtual Assistant</strong></p>
           <h1>Don’t take my word for it. <span class="gold">Play my first day.</span></h1>
-          <p>I’m Hazel Mae Gabin, a psychology graduate with general administrative internship experience. You make the calls, then see what I would do.</p>
+          <p>I’m Hazel, a psychology graduate with general administrative internship experience. You make the calls, then see what I would do.</p>
           <a href="#about">Skip the story ↓</a>
         </div>
 
@@ -56,12 +56,12 @@
 <path id="g-ring" opacity="0" d="M806 270q18 18 8 44M828 256q30 30 14 72M674 270q-18 18-8 44" stroke="#C2410C" stroke-width="6" fill="none" stroke-linecap="round"/>
 <g id="g-alert" opacity="0"><circle cx="940" cy="270" r="30" fill="#D92D20"/><path d="M940 255v18M940 284v2" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/></g>
 </svg>
-            <div class="clock" id="clock">7:59AM</div>
+            <div class="clock" id="clock">7:59</div>
             <div class="bubble" id="bubble" hidden></div>
           </div>
           <div class="dialogue">
             <div aria-live="polite">
-              <h2 id="title" tabindex="-1">Day 1 at 123 Psychiatry Clinic</h2>
+              <h2 id="title" tabindex="-1">Day 1 at Sunrise Clinic</h2>
               <p id="story">A fictional clinic, a brand-new assistant and one very busy Monday. You decide what happens next.</p>
               <div class="choices" id="choices"></div>
               <p class="answer" id="answer" hidden></p>
@@ -107,67 +107,72 @@
       </div>
     </section>
 
-    <section id="samples" class="dark"> 
+    <section id="samples" class="dark">
       <div class="wrap">
         <h2>Work samples</h2>
-        <p>Practice projects using fictional patients and a fictional clinic.</p> <!-- Replace with a storyline and improve later -->
+        <p>Practice projects using fictional patients and a fictional clinic.</p>
         <div class="grid">
-        <article class="sample"> <!-- Add an img that has swipable preview with the href of my scrnshots and add a link to actual site as well -->
-          <div class="art art-calendar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <h3>Weekly appointment calendar</h3>
-          <p>A color-coded week with reschedules handled.</p>
-          <button type="button" class="button button-gold" data-view="1" aria-controls="sample-1">Quick view<span class="sr"> of weekly appointment calendar</span></button>
-        </article>
-        <article class="sample">
-          <div class="art art-email" aria-hidden="true"><i class="dark-bar"></i><i></i><i></i><i></i><i class="teal-bar"></i></div>
-          <h3>Sample scripts</h3>
-          <p>Confirmation, reminder and follow-up messages or calls.</p>
-          <button type="button" class="button button-gold" data-view="2" aria-controls="sample-2">Quick view<span class="sr"> sample scripts </span></button>
-        </article>
-        <article class="sample">
-          <div class="art art-tracker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <h3>Intake tracker</h3>
-          <p>Which forms are still missing.</p>
-          <button type="button" class="button button-gold" data-view="3" aria-controls="sample-3">Quick view<span class="sr"> of intake tracker</span></button>
-        </article>
-        </div>
-        <div class="preview" id="sample-1"> <!-- Remove these later -->
-          <h3>Weekly appointment calendar</h3>
-          <table>
-          <caption class="sr">Appointments</caption>
-          <thead><tr><th scope="col">Time</th><th scope="col">Patient</th><th scope="col">Status</th></tr></thead>
-          <tbody>
-            <tr><td>Mon 9:00</td><td>Patient A</td><td>Confirmed</td></tr>
-            <tr><td>Tue 1:00</td><td>Patient B</td><td>Moved to Thu 2:00</td></tr>
-            <tr><td>Wed 10:30</td><td>Patient C</td><td>Confirmed</td></tr>
-          </tbody>
-        </table>
-        </div>
-        <div class="preview" id="sample-2">
-          <h3>Patient email template: reminder</h3>
-          <p><strong>Subject: Your appointment on [DATE]</strong></p>
-          <p>Hi [NAME],</p>
-          <p>This is a reminder of your visit on [DATE] at [TIME]. Please reply to confirm, or let us know if you need another time.</p>
-          <p>Thank you,<br>[CLINIC NAME]</p>
-        </div>
-        <div class="preview" id="sample-3">
-          <h3>Intake tracker</h3>
-          <table>
-          <caption class="sr">Intake forms</caption>
-          <thead><tr><th scope="col">Patient</th><th scope="col">Form</th><th scope="col">Status</th></tr></thead>
-          <tbody>
-            <tr><td>Patient A</td><td>Intake form</td><td>Received</td></tr>
-            <tr><td>Patient B</td><td>Consent form</td><td>Missing</td></tr>
-            <tr><td>Patient C</td><td>Insurance form</td><td>Missing</td></tr>
-          </tbody>
-        </table>
+          <article class="sample">
+            <!-- To add a screenshot, replace a <span>...</span> with:
+                 <img src="calendar-1.png" alt="Describe what the screenshot shows"> -->
+            <ul class="slides" tabindex="0" aria-label="Screenshots of weekly appointment calendar">
+              <li class="slide"><span>Screenshot 1<br><small>calendar-1.png</small></span></li>
+              <li class="slide"><span>Screenshot 2<br><small>calendar-2.png</small></span></li>
+              <li class="slide"><span>Screenshot 3<br><small>calendar-3.png</small></span></li>
+            </ul>
+            <div class="arrows">
+              <button type="button" data-step="-1" aria-label="Previous screenshot of weekly appointment calendar">‹</button>
+              <span class="count">1 / 3</span>
+              <button type="button" data-step="1" aria-label="Next screenshot of weekly appointment calendar">›</button>
+            </div>
+            <h3>Weekly appointment calendar</h3>
+            <p>A color-coded week with reschedules handled.</p>
+            <!-- Paste your real link in place of #samples -->
+            <a class="button button-gold" href="#samples">View work sample [ADD LINK]<span class="sr"> for weekly appointment calendar</span></a>
+          </article>
+          <article class="sample">
+            <!-- To add a screenshot, replace a <span>...</span> with:
+                 <img src="email-1.png" alt="Describe what the screenshot shows"> -->
+            <ul class="slides" tabindex="0" aria-label="Screenshots of patient email templates">
+              <li class="slide"><span>Screenshot 1<br><small>email-1.png</small></span></li>
+              <li class="slide"><span>Screenshot 2<br><small>email-2.png</small></span></li>
+              <li class="slide"><span>Screenshot 3<br><small>email-3.png</small></span></li>
+            </ul>
+            <div class="arrows">
+              <button type="button" data-step="-1" aria-label="Previous screenshot of patient email templates">‹</button>
+              <span class="count">1 / 3</span>
+              <button type="button" data-step="1" aria-label="Next screenshot of patient email templates">›</button>
+            </div>
+            <h3>Patient email templates</h3>
+            <p>Confirmation, reminder and follow-up messages.</p>
+            <!-- Paste your real link in place of #samples -->
+            <a class="button button-gold" href="#samples">View work sample [ADD LINK]<span class="sr"> for patient email templates</span></a>
+          </article>
+          <article class="sample">
+            <!-- To add a screenshot, replace a <span>...</span> with:
+                 <img src="tracker-1.png" alt="Describe what the screenshot shows"> -->
+            <ul class="slides" tabindex="0" aria-label="Screenshots of intake tracker">
+              <li class="slide"><span>Screenshot 1<br><small>tracker-1.png</small></span></li>
+              <li class="slide"><span>Screenshot 2<br><small>tracker-2.png</small></span></li>
+              <li class="slide"><span>Screenshot 3<br><small>tracker-3.png</small></span></li>
+            </ul>
+            <div class="arrows">
+              <button type="button" data-step="-1" aria-label="Previous screenshot of intake tracker">‹</button>
+              <span class="count">1 / 3</span>
+              <button type="button" data-step="1" aria-label="Next screenshot of intake tracker">›</button>
+            </div>
+            <h3>Intake tracker</h3>
+            <p>Which forms are still missing.</p>
+            <!-- Paste your real link in place of #samples -->
+            <a class="button button-gold" href="#samples">View work sample [ADD LINK]<span class="sr"> for intake tracker</span></a>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="wrap"> 
+    <section class="wrap">
       <h2>Tools I use</h2>
-      <ul class="tags"> <!-- Add lists of logos of the tools I use.-->
+      <ul class="tags">
         <li>[TOOL 1]</li>
         <li>[TOOL 2]</li>
         <li>[TOOL 3]</li>
@@ -175,7 +180,7 @@
       </ul>
     </section>
 
-    <section id="slumbook" class="wrap"> <!-- customize slumbook and remove at work part -->
+    <section id="slumbook" class="wrap">
       <h2>My slum book</h2>
       <p>The fun page. Get to know the person behind the inbox.</p>
       <div class="grid">
